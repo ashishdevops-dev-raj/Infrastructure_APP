@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="description" content="Infrastructure Application Information Portal - Manage and view application details, services, and ownership information"/>
+    <title>Infrastructure Application Portal</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1D3C78",
+                        "secondary": "#F5F5F5",
+                        "accent": "#17A2B8",
+                        "text-main": "#333333",
+                        "background-light": "#F5F5F5",
+                        "background-dark": "#13171f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="bg-background-light text-text-main font-display min-h-screen flex flex-col">
+    
+    <!-- Top Navbar -->
+    <header class="bg-primary text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Left: Logo -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm">
+                        <span class="material-symbols-outlined text-accent text-2xl">domain</span>
+                    </div>
+                    <span class="font-bold text-lg tracking-tight hidden sm:block">InfraPortal</span>
+                </div>
+                
+                <!-- Center: Title -->
+                <div class="flex-1 flex justify-center">
+                    <h1 class="text-base sm:text-lg font-bold tracking-wide uppercase text-white/90">
+                        Application Information Portal
+                    </h1>
+                </div>
+                
+                <!-- Right: Actions -->
+                <div class="flex items-center gap-4 shrink-0">
+                    <button id="refresh-btn" class="text-white/80 hover:text-white transition-colors" title="Refresh Data">
+                        <span class="material-symbols-outlined">refresh</span>
+                    </button>
+                    <div class="h-8 w-8 rounded-full bg-gradient-to-br from-accent to-primary ring-2 ring-white/20 flex items-center justify-center overflow-hidden">
+                        <span class="material-symbols-outlined text-white text-sm">person</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Welcome Section -->
+        <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 transition-all hover:shadow-md">
+            <div class="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-accent text-2xl icon-filled">info</span>
+            </div>
+            <div class="flex-1">
+                <h2 class="text-lg font-bold text-primary mb-1">Welcome to the Portal</h2>
+                <p class="text-gray-600 text-sm leading-relaxed max-w-3xl">
+                    This portal provides detailed infrastructure, services, and ownership information about organizational applications. 
+                    Search below to view configurations, support contacts, and environment status.
+                </p>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Column: Search & Details (Main Content) -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+                
+                <!-- Filter by Environment -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                    <h3 class="font-bold text-gray-800 text-sm mb-3">Filter by Environment</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="env-filter-btn active px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-white" data-env="all">
+                            All
+                        </button>
+                        <button class="env-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200" data-env="PROD">
+                            PROD
+                        </button>
+                        <button class="env-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-100 text-amber-700 hover:bg-amber-200" data-env="STAGING">
+                            STAGING
+                        </button>
+                        <button class="env-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200" data-env="DEV">
+                            DEV
+                        </button>
+                    </div>
+                    <button id="clear-filter-btn" class="hidden mt-2 text-xs text-gray-500 hover:text-gray-700 underline">
+                        Clear Filter
+                    </button>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="bg-white p-2 rounded-xl shadow-sm border border-gray-100">
+                    <label class="relative block w-full">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                            <span class="material-symbols-outlined">search</span>
+                        </span>
+                        <input 
+                            id="search-input"
+                            class="placeholder:text-gray-400 block w-full rounded-lg border-none bg-gray-50 py-3.5 pl-11 pr-4 text-gray-900 focus:bg-white focus:ring-2 focus:ring-accent sm:text-sm shadow-inner transition-all" 
+                            name="search" 
+                            placeholder="Search by Name, IP, Hostname, Services, Owner, or Support..." 
+                            type="text"
+                            autocomplete="off"
+                        />
+                        <div class="absolute inset-y-0 right-2 flex items-center">
+                            <button id="search-btn" class="bg-primary hover:bg-primary/90 text-white px-4 py-1.5 rounded-md text-sm font-medium transition-colors shadow-sm">
+                                Search
+                            </button>
+                        </div>
+                    </label>
+                    <!-- Search Results Count -->
+                    <div id="search-results-count" class="hidden px-4 py-2 text-xs text-gray-500 border-t border-gray-100 mt-2">
+                        <span id="results-text"></span>
+                    </div>
+                </div>
+
+                <!-- Error Message Container -->
+                <div id="error-message" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-red-600">error</span>
+                        <span id="error-text"></span>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loading-indicator" class="hidden bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-lg">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined animate-spin">sync</span>
+                        <span>Loading application data...</span>
+                    </div>
+                </div>
+
+                <!-- Application Details Card -->
+                <div id="app-details-card" class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden group">
+                    
+                    <!-- Card Header -->
+                    <div class="relative bg-white px-6 py-6 border-b border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="h-14 w-14 rounded-lg bg-primary/5 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary text-3xl">dns</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 tracking-tight" id="app-name">Loading...</h3>
+                                <p class="text-sm text-gray-500 font-medium mt-0.5" id="app-id" style="display: none;">ID: -</p>
+                            </div>
+                        </div>
+                        <span id="app-environment-badge" class="inline-flex items-center gap-1.5 rounded-full bg-gray-50 px-3 py-1 text-sm font-bold text-gray-700 ring-1 ring-inset ring-gray-600/20" style="display: none;">
+                            <span class="h-2 w-2 rounded-full bg-gray-600"></span>
+                            -
+                        </span>
+                        <!-- Decorative top gradient line -->
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent to-primary"></div>
+                    </div>
+
+                    <!-- Multiple Instances Indicator -->
+                    <div id="multiple-instances-indicator" class="hidden px-6 py-3 bg-blue-50 border-b border-blue-100">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-blue-600 text-sm">info</span>
+                                <span class="text-sm text-blue-700">
+                                    <span id="instance-count">0</span> instance(s) found for this application
+                                </span>
+                            </div>
+                            <div id="instance-tabs" class="flex gap-2">
+                                <!-- Instance tabs will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Content Grid -->
+                    <div id="app-details-content" class="p-6">
+                        <!-- Single instance view (default) -->
+                        <div id="single-instance-view" class="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
+                            
+                            <!-- Section: Infrastructure -->
+                            <div class="space-y-6">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-100 pb-2">
+                                    Infrastructure
+                                </h4>
+                                
+                                <!-- IP Address -->
+                                <div class="flex gap-4" data-field="ip-address">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-accent text-xl">lan</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-500 mb-0.5">VM IP Address</p>
+                                        <p class="text-base font-semibold text-gray-900" id="app-ip-address">-</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Machine Type -->
+                                <div class="flex gap-4" data-field="machine-type">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-accent text-xl">memory</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-500 mb-0.5">Machine Type</p>
+                                        <p class="text-base font-semibold text-gray-900" id="app-machine-type">-</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Hostname -->
+                                <div class="flex gap-4" data-field="hostname">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-accent text-xl">domain_verification</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-500 mb-0.5">Hostname</p>
+                                        <p class="text-base font-semibold text-gray-900 font-mono text-sm bg-gray-50 px-2 py-0.5 rounded border border-gray-200" id="app-hostname">-</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Section: Operations & Support -->
+                            <div class="space-y-6">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-100 pb-2">
+                                    Operations
+                                </h4>
+                                
+                                <!-- Services -->
+                                <div class="flex gap-4" data-field="services">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-accent text-xl">settings_applications</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-500 mb-0.5">Services Running</p>
+                                        <div class="flex flex-wrap gap-2" id="app-services">
+                                            <span class="text-xs text-gray-400">No services</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Owner Team -->
+                                <div class="flex gap-4" data-field="owner-team">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-accent text-xl">group</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-500 mb-0.5">Owner Team</p>
+                                        <p class="text-base font-semibold text-gray-900" id="app-owner-team">-</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Support Contact -->
+                                <div class="flex gap-4" data-field="support-contact">
+                                    <div class="mt-1">
+                                        <span class="material-symbols-outlined text-accent text-xl">support_agent</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-500 mb-0.5">Support Contact</p>
+                                        <a class="text-base font-semibold text-primary hover:text-accent transition-colors underline decoration-dotted" href="#" id="app-support-contact">-</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Multiple instances view (accordion) -->
+                        <div id="multiple-instances-view" class="hidden space-y-4">
+                            <!-- Instances will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Overview Panel (Sidebar) -->
+            <div class="lg:col-span-4 space-y-6">
+                
+                <!-- Statistics Panel -->
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Total Apps -->
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-accent/30 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-500 text-xs font-bold uppercase">Total Apps</span>
+                            <span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors">apps</span>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-900" id="stat-total-apps">0</p>
+                        <p class="text-xs text-gray-400 mt-1" id="stat-filtered-info">All applications</p>
+                    </div>
+                    
+                    <!-- Environment Stats -->
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-accent/30 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-500 text-xs font-bold uppercase">Environments</span>
+                            <span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors">layers</span>
+                        </div>
+                        <div class="space-y-1" id="stat-environments">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-600 font-medium">PROD</span>
+                                <span class="text-gray-900 font-bold" id="stat-prod">0</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-amber-600 font-medium">STAGING</span>
+                                <span class="text-gray-900 font-bold" id="stat-staging">0</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-gray-600 font-medium">DEV</span>
+                                <span class="text-gray-900 font-bold" id="stat-dev">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applications List -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col h-full max-h-[600px]">
+                    <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                        <h3 class="font-bold text-gray-800">All Applications</h3>
+                    </div>
+                    <div id="app-list-container" class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
+                        <!-- Applications will be populated here -->
+                        <div class="p-4 text-center text-gray-400 text-sm">
+                            <span class="material-symbols-outlined text-4xl mb-2 block">inventory_2</span>
+                            Loading applications...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-gray-500 flex items-center justify-center gap-1.5">
+                Built with <span class="text-red-500 material-symbols-outlined text-base icon-filled">favorite</span> 
+                using HTML, CSS, and JavaScript
+            </p>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script src="js/main.js?v=3"></script>
+</body>
+</html>

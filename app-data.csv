@@ -1,0 +1,11 @@
+Application Name,VM IP,Machine Type,Hostname,Services,Owner Details ,Support Details
+Facebook,123.23.234.11,PROD,Load balancer ,Nginx ,ABHI,Santosh
+Whatsapp,123.23.234.12,PROD,Backend1,Docker,Siddharth ,Raja
+Whatsapp,123.23.234.33,PROD,Backend2,Docker,Siddharth ,Raja
+Whatsapp,123.23.234.56,PROD,Web1,Docker,Siddharth ,Raja
+Whatsapp,123.23.234.98,PROD,Web2,Docker,Siddharth ,Raja
+Instagram,123.23.234.13,DEV,Web/Backend,Docker,Ayush,Mohit 
+Youtube,123.23.234.14,PROD,Web1,Docker,Rajeeb,Rajat
+Google,123.23.234.15,DEV,Repot,Docker,Abhi,Ashish
+Youtube,123.23.234.09,DEV,Web1,Docker,Rajeeb,Rajat
+Instagram,123.23.234.13,DEV,Load balancer ,Nginx ,Ayush,Mohit 
