@@ -2,7 +2,7 @@
 
 A modern, enterprise-ready web application for managing and viewing infrastructure application details, services, and ownership information. The application fetches data from a CSV file, converts it to JSON, and displays it in an interactive, responsive dashboard.
 
-**Repository**: [https://github.com/ashishdevops-dev-raj/Infrastructure_APP.git](https://github.com/ashishdevops-dev-raj/Infrastructure_APP.git)
+
 
 ## 🎯 Key Features
 
