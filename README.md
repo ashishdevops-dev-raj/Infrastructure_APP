@@ -2,6 +2,8 @@
 
 A modern, enterprise-ready web application for managing and viewing infrastructure application details, services, and ownership information. The application fetches data from a CSV file, converts it to JSON, and displays it in an interactive, responsive dashboard.
 
+**Repository**: [https://github.com/ashishdevops-dev-raj/Infrastructure_APP.git](https://github.com/ashishdevops-dev-raj/Infrastructure_APP.git)
+
 ## 🎯 Key Features
 
 ### Core Functionality
@@ -22,17 +24,14 @@ A modern, enterprise-ready web application for managing and viewing infrastructu
 
 ```
 Infrastructure_app/
-├── app-info.html              # Main HTML page
-├── app-data.csv               # CSV data file
+├── index.html                # Main HTML page
+├── app-data.csv              # CSV data file
 ├── styles/
-│   └── main.css              # Enhanced stylesheet with animations
+│   └── main.css             # Enhanced stylesheet with animations
 ├── js/
-│   └── main.js               # Refactored, modular JavaScript
-├── docs/
-│   ├── JSON_SCHEMA.md        # JSON schema documentation
-│   ├── DEPLOYMENT.md         # Deployment instructions
-│   └── UI_UX_IMPROVEMENTS.md # UI/UX enhancement suggestions
-└── README.md                 # This file
+│   └── main.js              # Refactored, modular JavaScript
+├── .gitignore               # Git ignore file
+└── README.md                # This file
 ```
 
 ## 🛠 Technologies Used
@@ -59,13 +58,13 @@ Infrastructure_app/
 
 2. **Open in browser**
    ```
-   http://localhost:8000/app-info.html
+   http://localhost:8000/index.html
    ```
 
 3. **Stop the server**
    - Press `Ctrl + C` in terminal
 
-For detailed deployment instructions, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+For detailed deployment instructions, see the Deployment section below.
 
 ## 📊 Data Format
 
@@ -101,7 +100,7 @@ IFMS,123.23.234.229,DEV,Backend & WEB,"Java and html",Ashish,Rajeeb
 
 **Multiple Instances**: You can have multiple rows with the same `Application Name` to represent different instances. The application will automatically group and display them together.
 
-For complete JSON schema documentation, see [docs/JSON_SCHEMA.md](docs/JSON_SCHEMA.md)
+See the Data Format section above for CSV structure details.
 
 ## 💻 Usage
 
@@ -178,11 +177,13 @@ The JavaScript is organized into logical modules:
 - ✅ Instance count indicator when filtering multiple instances
 
 ### Suggested Enhancements
-See [docs/UI_UX_IMPROVEMENTS.md](docs/UI_UX_IMPROVEMENTS.md) for:
-- Dark mode
-- Advanced filtering
-- Data visualization
-- Export functionality
+- Dark mode toggle
+- Advanced filtering (multi-select, presets)
+- Data visualization (charts, graphs)
+- Export functionality (CSV, JSON, PDF)
+- Copy to clipboard
+- Keyboard shortcuts
+- URL state management
 - And more...
 
 ## 🐛 Error Handling
@@ -236,22 +237,54 @@ All errors are logged to console and displayed to users with helpful messages.
 
 ## 📚 Documentation
 
-- **[JSON Schema](docs/JSON_SCHEMA.md)**: Complete data structure documentation
-- **[Deployment Guide](docs/DEPLOYMENT.md)**: Production deployment instructions
-- **[UI/UX Improvements](docs/UI_UX_IMPROVEMENTS.md)**: Enhancement suggestions
-- **[Improvements Guide](docs/IMPROVEMENTS_GUIDE.md)**: Comprehensive improvement roadmap
-- **[Quick Improvements](docs/QUICK_IMPROVEMENTS.md)**: Ready-to-implement code snippets
+All documentation is included in this README. For additional information:
+- **CSV Format**: See Data Format section above
+- **Deployment**: See Deployment section below
+- **Usage**: See Usage section above
+- **Architecture**: See Code Architecture section above
 
 ## 🚀 Deployment
 
 ### Quick Deploy Options
 
-1. **Netlify**: Drag and drop folder
-2. **Vercel**: Connect GitHub repo
-3. **GitHub Pages**: Push to gh-pages branch
+1. **GitHub Pages**: 
+   - Repository: [https://github.com/ashishdevops-dev-raj/Infrastructure_APP.git](https://github.com/ashishdevops-dev-raj/Infrastructure_APP.git)
+   - Enable GitHub Pages in repository settings
+   - Select main branch and / (root) folder
+2. **Netlify**: Drag and drop folder or connect GitHub repo
+3. **Vercel**: Connect GitHub repository
 4. **Static Hosting**: Upload to any static host
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for detailed instructions.
+### Detailed Deployment Instructions
+
+#### GitHub Pages
+1. Push code to GitHub repository
+2. Go to repository Settings → Pages
+3. Select source: `main` branch, `/ (root)` folder
+4. Save and wait for deployment
+5. Access at: `https://ashishdevops-dev-raj.github.io/Infrastructure_APP/`
+
+#### Netlify
+1. Drag and drop the project folder to Netlify
+2. Or connect GitHub repository
+3. Deploy automatically
+
+#### Vercel
+1. Import GitHub repository
+2. Configure build settings (no build needed for static site)
+3. Deploy
+
+#### Local Production Server
+```bash
+# Using Python
+python -m http.server 8000
+
+# Using Node.js (if http-server installed)
+npx http-server -p 8000
+
+# Using PHP
+php -S localhost:8000
+```
 
 ## 🤝 Contributing
 
